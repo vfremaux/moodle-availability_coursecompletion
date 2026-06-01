@@ -17,33 +17,45 @@
 /**
  * Front-end class.
  *
- * @package availability_coursecompletion
- * @copyright 2016 Valery Fremaux (valery.fremaux@gmail.com)
- * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package     availability_coursecompletion
+ * @author      Valery Fremaux (valery.fremaux@gmail.com)
+ * @copyright   2016 Valery Fremaux (https://www.activeprolearn.com)
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
 namespace availability_coursecompletion;
 
-defined('MOODLE_INTERNAL') || die();
+use core_availability\frontend as core_frontend;
+use cm_info;
+use section_info;
 
 /**
  * Front-end class.
  *
- * @package availability_coursecompletion
- * @copyright 2014 The Open University
+ * @package     availability_coursecompletion
+ * @author      Valery Fremaux (valery.fremaux@gmail.com)
+ * @copyright   2016 Valery Fremaux (https://www.activeprolearn.com)
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class frontend extends \core_availability\frontend {
+class frontend extends core_frontend {
     /**
      * @var array Cached init parameters
      */
     protected $cacheparams;
 
+    /**
+     * Get strings for javascript.
+     */
     protected function get_javascript_strings() {
-        return array('label_course');
+        return ['label_course'];
     }
 
-    protected function get_javascript_init_params($course, \cm_info $cm = null, \section_info $section = null) {
+    /**
+     * Something to initialize JS.
+     * @param object $course
+     * @param cm_info $cm course module
+     * @param section_info $section section
+     */
+    protected function get_javascript_init_params($course, cm_info $cm = null, section_info $section = null) {
         global $COURSE, $USER, $DB;
 
         // Use cached result if available. The cache is just because we call it
@@ -57,7 +69,7 @@ class frontend extends \core_availability\frontend {
             // Courses must be in courses where i have edition capabilities
             if ($authored = get_user_capability_course('moodle/course:manageactivities', $USER->id, true, '', 'sortorder')) {
 
-                $authoredcourses = array();
+                $authoredcourses = [];
                 foreach ($authored as $a) {
                     if ($a->id == $COURSE->id) {
                         // Avoid locking on your self
@@ -65,10 +77,10 @@ class frontend extends \core_availability\frontend {
                     }
 
                     // TODO : better check circular impossibilities in which :
-                    // - you try locking an activity on a completion course that depends on the local course completion AND the current activity 
+                    // - you try locking an activity on a completion course that depends on the local course completion AND the current activity
                     // is involved in the local course completion
 
-                    $fullcourse = $DB->get_record('course', array('id' => $a->id));
+                    $fullcourse = $DB->get_record('course', ['id' => $a->id]);
                     if ($fullcourse->enablecompletion) {
                         // Keep only completion enabled courses
                         $authoredcourses[$a->id] = '['.$fullcourse->shortname.'] '.format_string($fullcourse->fullname);
@@ -76,7 +88,7 @@ class frontend extends \core_availability\frontend {
                 }
 
                 $converted = self::convert_associative_array_for_js($authoredcourses, 'field', 'display');
-                $this->cacheparams = array($converted);
+                $this->cacheparams = [$converted];
             } else {
                 // Not used case, should be trapped before by the add_allow() method.
             }
@@ -84,7 +96,13 @@ class frontend extends \core_availability\frontend {
         return $this->cacheparams;
     }
 
-    protected function allow_add($course, \cm_info $cm = null, \section_info $section = null) {
+    /**
+     * checks if can add a restriction.
+     * @param object $course
+     * @param cm_info $cm course module
+     * @param section_info $section section
+     */
+    protected function allow_add($course, cm_info $cm = null, section_info $section = null) {
         global $CFG;
 
         // Check if there's at least one other course with completion enabled in my authoring courses.

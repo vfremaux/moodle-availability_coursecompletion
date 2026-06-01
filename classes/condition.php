@@ -17,9 +17,10 @@
 /**
  * Course completion condition.
  *
- * @package availability_coursecompletion
- * @copyright 2014 The Open University
- * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package     availability_coursecompletion
+ * @author      Valery Fremaux (valery.fremaux@gmail.com)
+ * @copyright   2016 Valery Fremaux (https://www.activeprolearn.com)
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace availability_coursecompletion;
@@ -55,15 +56,27 @@ class condition extends \core_availability\condition {
         }
     }
 
+    /**
+     * Save.
+     */
     public function save() {
-        return (object)array('type' => 'coursecompletion',
-                'c' => $this->courseid);
+        return (object)['type' => 'coursecompletion',
+                'c' => $this->courseid];
     }
 
+    /**
+     * Checks the target is available
+     * @param bool $not
+     * @param \core_availability\info $info
+     * @param bool $grabthelot
+     * @param int $userid
+     * @return boolean
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
     public function is_available($not, \core_availability\info $info, $grabthelot, $userid) {
         global $DB, $USER;
 
-        $course = $DB->get_record('course', array('id' => $this->courseid));
+        $course = $DB->get_record('course', ['id' => $this->courseid]);
         if (!$course) {
             // If course was deleted consider the condition is blocking.
             return false;
@@ -84,7 +97,7 @@ class condition extends \core_availability\condition {
         global $DB;
 
         // check course still exists.
-        if (!$course = $DB->get_record('course', array('id' => $this->courseid))) {
+        if (!$course = $DB->get_record('course', ['id' => $this->courseid])) {
             return get_string('missing', 'availability_coursecompletion', $this->courseid);
         }
 

@@ -17,18 +17,20 @@
 /**
  * Version info.
  *
- * @package availability_coursecompletion
- * @copyright 2016 Valery Fremaux (valery.fremaux@gmail.com)
- * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package     availability_coursecompletion
+ * @author      Valery Fremaux (valery.fremaux@gmail.com)
+ * @copyright   2016 Valery Fremaux (https://www.activeprolearn.com)
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2025022100;
+$plugin->version = 2026041300;
 $plugin->requires = 2022041900;
 $plugin->component = 'availability_coursecompletion';
-$plugin->release = '4.5.0 (Build 2025022100)';
+$plugin->release = '5.1.0 (Build 2026041300)';
 $plugin->maturity = MATURITY_STABLE;
 
 // Non moodle attributes
-$plugin->codeincrement = '4.5.0000';
+$plugin->codeincrement = '5.1.0000';
+$plugin->privacy = 'public';
